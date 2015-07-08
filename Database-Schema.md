@@ -4,31 +4,31 @@ Cassandra is a superior NoSQL database platform for many types of Big Data chall
 
 The simplest model (a single row per node) for storing our time series data is creating a wide row of data for each node. We will use the node id as the row key. The timestamp of the reading will be the column name and the temperature the column value. Since each column is dynamic, our row will grow as needed to accommodate the data. We will also get the built-in sorting of Cassandra to keep everything in order. Each row can accommodate up to 2 billion columns of data.
 
-Here is the create statement for our table:
-CREATE TABLE iot_people_counter (
-node text,
-event_time timestamp,
-peopleCount int,
-PRIMARY KEY (node,event_time)
-);
+Here is the create statement for our table:<br/>
+`CREATE TABLE iot_people_counter (`<br/>
+`node text,`<br/>
+`event_time timestamp,`<br/>
+`peopleCount int,`<br/>
+`PRIMARY KEY (node,event_time)`<br/>
+`);`<br/>
 
-Insert a few rows into our table:
-INSERT INTO iot_people_counter(node,event_time,peopleCount)
-VALUES (’OT-9000-1’,’2015-07-07 07:01:00′,1);
+Insert a few rows into our table:<br/>
+`INSERT INTO iot_people_counter(node,event_time,peopleCount)`<br/>
+`VALUES (’OT-9000-1’,’2015-07-07 07:01:00′,1);`<br/>
 
-INSERT INTO iot_people_counter(node,event_time,peopleCount)
-VALUES (’OT-9000-1’,’2015-07-07 07:02:00′,3);
+`INSERT INTO iot_people_counter(node,event_time,peopleCount)`<br/>
+`VALUES (’OT-9000-1’,’2015-07-07 07:02:00′,3);`<br/>
 
-INSERT INTO iot_people_counter(node,event_time,peopleCount)
-VALUES (’OT-9000-1’,’2015-07-07 07:03:00′,9);
+`INSERT INTO iot_people_counter(node,event_time,peopleCount)`<br/>
+`VALUES (’OT-9000-1’,’2015-07-07 07:03:00′,9);`<br/>
 
-INSERT INTO iot_people_counter(node,event_time,peopleCount)
-VALUES (’OT-9000-1’,’2015-07-07 07:04:00′,5);
+`INSERT INTO iot_people_counter(node,event_time,peopleCount)`<br/>
+`VALUES (’OT-9000-1’,’2015-07-07 07:04:00′,5);`<br/>
 
-A simple query looking on all data from one node:
-SELECT event_time,peopleCount
-FROM iot_people_counter
-WHERE node=’OT-9000-1’;
+A simple query looking on all data from one node:<br/>
+`SELECT event_time,peopleCount`<br/>
+`FROM iot_people_counter`<br/>
+`WHERE node=’OT-9000-1’;`<br/>
 
 A range query looking between two dates:<br/>
 `SELECT peopleCount`<br/>
