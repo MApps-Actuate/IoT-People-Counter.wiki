@@ -1,0 +1,40 @@
+For our pilot project, we will use the Apache Cassandra database to collect the number of people counted from our nodes since the last transmitted reading, and store this count based on node id and timestamp. Cassandra has the ability to collect and analyze massive volumes of data in sequence at extremely high velocity to get the clearest picture to provide the historical people count to our visualization platform.
+
+Cassandra is a superior NoSQL database platform for many types of Big Data challenges. Cassandra’s data model is an excellent fit for handling data in sequence regardless of datatype or size. When writing data to Cassandra, data is sorted and written sequentially to disk. When retrieving data by row key and then by range, you get a fast and efficient access pattern due to minimal disk seeks – time series data is an excellent fit for this type of pattern. Cassandra allows businesses to identify meaningful characteristics in their time series data as fast as possible to feed our dashboards and visualizations.
+
+The simplest model (a single row per node) for storing our time series data is creating a wide row of data for each node. We will use the node id as the row key. The timestamp of the reading will be the column name and the temperature the column value. Since each column is dynamic, our row will grow as needed to accommodate the data. We will also get the built-in sorting of Cassandra to keep everything in order. Each row can accommodate up to 2 billion columns of data.
+
+Here is the create statement for our table:
+CREATE TABLE iot_people_counter (
+node text,
+event_time timestamp,
+peopleCount int,
+PRIMARY KEY (node,event_time)
+);
+
+Insert a few rows into our table:
+INSERT INTO iot_people_counter(node,event_time,peopleCount)
+VALUES (’OT-9000-1’,’2015-07-07 07:01:00′,1);
+
+INSERT INTO iot_people_counter(node,event_time,peopleCount)
+VALUES (’OT-9000-1’,’2015-07-07 07:02:00′,3);
+
+INSERT INTO iot_people_counter(node,event_time,peopleCount)
+VALUES (’OT-9000-1’,’2015-07-07 07:03:00′,9);
+
+INSERT INTO iot_people_counter(node,event_time,peopleCount)
+VALUES (’OT-9000-1’,’2015-07-07 07:04:00′,5);
+
+A simple query looking on all data from one node:
+SELECT event_time,peopleCount
+FROM iot_people_counter
+WHERE node=’OT-9000-1’;
+
+A range query looking between two dates:
+SELECT peopleCount
+FROM iot_people_counter
+WHERE node=’OT-9000-1’
+AND event_time > ’2013-04-03 07:01:00′
+AND event_time < ’2013-04-03 07:04:00′;
+
+
