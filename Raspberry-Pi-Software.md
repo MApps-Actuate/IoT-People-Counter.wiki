@@ -5,7 +5,6 @@ Each Raspberry Pi node runs independently of one another.  They act on messages 
 ***
 
 ## launcher.sh
-***
 launcher.sh is the bash script that starts counter.py
 
 To make this start at boot the following crontab entry was added
@@ -16,7 +15,6 @@ To make this start at boot the following crontab entry was added
 ***
 
 ## counter.py
-***
 counter.py is responsible for counting movement in front of the IR sensor.  It also listens for heartbeat requests and system commands.  counter.py is subscribed to the following topics
 
 `/heartbeat`
@@ -26,7 +24,6 @@ counter.py is responsible for counting movement in front of the IR sensor.  It a
 ***
 
 ## HEARTBEAT
-***
 /heartbeat is responsible for asking who is online.  The response is a JSON String with the current count, time, IP, and hostname
 
 `{`
@@ -39,7 +36,6 @@ counter.py is responsible for counting movement in front of the IR sensor.  It a
 ***
 
 ## GLOBAL
-***
 /global is responsible for sending commands to all nodes.  E.G.  Power off/Reboot/Reset count to all connected nodes.  The payload is a JSON String with the command to act on
 
 `{`
@@ -49,7 +45,6 @@ counter.py is responsible for counting movement in front of the IR sensor.  It a
 ***
 
 ## HOSTNAME
-***
 /HOSTNAME is the same as global with the exception that this is for issuing a command to a signal node instead of all.  The payload is a JSON String with the command to act on
 
 `{`
