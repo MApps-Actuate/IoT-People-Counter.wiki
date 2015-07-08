@@ -30,12 +30,11 @@ SELECT event_time,peopleCount
 FROM iot_people_counter
 WHERE node=’OT-9000-1’;
 
-A range query looking between two dates:
-
-`SELECT peopleCount`
-`FROM iot_people_counter`
-`WHERE node=’OT-9000-1’`
-`AND event_time > ’2013-04-03 07:01:00′`
-`AND event_time < ’2013-04-03 07:04:00′;`
+A range query looking between two dates:<br/>
+`SELECT peopleCount`<br/>
+`FROM iot_people_counter`<br/>
+`WHERE node=’OT-9000-1’`<br/>
+`AND event_time > ’2013-04-03 07:01:00′`<br/>
+`AND event_time < ’2013-04-03 07:04:00′;`<br/>
 
 
