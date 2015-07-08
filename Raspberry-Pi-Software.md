@@ -44,7 +44,9 @@ counter.py is responsible for counting movement in front of the IR sensor.  It a
 /global is responsible for sending commands to all nodes.  E.G.  Power off/Reboot/Reset count to all connected nodes.  The payload is a JSON String with the command to act on
 
 `{`
+
   `'command': COMMAND`
+
 `}`
 
 ***
@@ -53,5 +55,7 @@ counter.py is responsible for counting movement in front of the IR sensor.  It a
 /HOSTNAME is the same as global with the exception that this is for issuing a command to a signal node instead of all.  The payload is a JSON String with the command to act on
 
 `{`
+
   `'command': COMMAND`
+
 `}`
