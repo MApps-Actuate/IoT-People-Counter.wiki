@@ -2,7 +2,7 @@ For our pilot project, we will use the Apache Cassandra database to collect the 
 
 Cassandra is a superior NoSQL database platform for many types of Big Data challenges. Cassandra’s data model is an excellent fit for handling data in sequence regardless of datatype or size. When writing data to Cassandra, data is sorted and written sequentially to disk. When retrieving data by row key and then by range, you get a fast and efficient access pattern due to minimal disk seeks – time series data is an excellent fit for this type of pattern. Cassandra allows businesses to identify meaningful characteristics in their time series data as fast as possible to feed our dashboards and visualizations.
 
-The simplest model (a single row per node) for storing our time series data is creating a wide row of data for each node. We will use the node id as the row key. The timestamp of the reading will be the column name and the temperature the column value. Since each column is dynamic, our row will grow as needed to accommodate the data. We will also get the built-in sorting of Cassandra to keep everything in order. Each row can accommodate up to 2 billion columns of data.
+The simplest model (a single row per node) for storing our time series data is creating a wide row of data for each node. We will use the node id as the row key. The timestamp of the reading will be the column name and the peopleCount the column value. Since each column is dynamic, our row will grow as needed to accommodate the data. We will also get the built-in sorting of Cassandra to keep everything in order. Each row can accommodate up to 2 billion columns of data.
 
 Here is the create statement for our table:<br/>
 `CREATE TABLE iot_people_counter (`<br/>
