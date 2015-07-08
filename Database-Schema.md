@@ -31,6 +31,7 @@ FROM iot_people_counter
 WHERE node=’OT-9000-1’;
 
 A range query looking between two dates:
+
 `SELECT peopleCount`
 `FROM iot_people_counter`
 `WHERE node=’OT-9000-1’`
