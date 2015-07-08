@@ -5,6 +5,7 @@ Cassandra is a superior NoSQL database platform for many types of Big Data chall
 The simplest model (a single row per node) for storing our time series data is creating a wide row of data for each node. We will use the node id as the row key. The timestamp of the reading will be the column name and the peopleCount the column value. Since each column is dynamic, our row will grow as needed to accommodate the data. We will also get the built-in sorting of Cassandra to keep everything in order. Each row can accommodate up to 2 billion columns of data.
 
 Here is the create statement for our table:<br/>
+`USE people_counter;`<br/><br/>
 `CREATE TABLE iot_people_counter (`<br/>
 `node text,`<br/>
 `event_time timestamp,`<br/>
