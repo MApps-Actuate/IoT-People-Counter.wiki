@@ -26,13 +26,17 @@ counter.py is responsible for counting movement in front of the IR sensor.  It a
 ## HEARTBEAT
 /heartbeat is responsible for asking who is online.  The response is a JSON String with the current count, time, IP, and hostname
 
-`{`
+`{
 
-  `'node': HOSTNAME,`
-  `'timestamp': EPOCHTIME,`
-  `'ip': IPADDR,`
-  `'peopleCount': CURRENTCOUNT`
-`}`
+  'node': HOSTNAME,
+
+  'timestamp': EPOCHTIME,
+
+  'ip': IPADDR,
+
+  'peopleCount': CURRENTCOUNT
+
+}`
 
 ***
 
