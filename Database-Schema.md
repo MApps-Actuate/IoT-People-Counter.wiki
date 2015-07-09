@@ -15,27 +15,27 @@ Here is the create statement for our table:<br/>
 
 Insert a few rows into our table:<br/>
 `INSERT INTO iot_people_counter(node,event_time,peopleCount)`<br/>
-`VALUES (’OT-9000-1’,’2015-07-07 07:01:00′,1);`<br/>
+`VALUES (’OT9000-1’,’2015-07-07 07:01:00′,1);`<br/>
 
 `INSERT INTO iot_people_counter(node,event_time,peopleCount)`<br/>
-`VALUES (’OT-9000-1’,’2015-07-07 07:02:00′,3);`<br/>
+`VALUES (’OT9000-1’,’2015-07-07 07:02:00′,3);`<br/>
 
 `INSERT INTO iot_people_counter(node,event_time,peopleCount)`<br/>
-`VALUES (’OT-9000-1’,’2015-07-07 07:03:00′,9);`<br/>
+`VALUES (’OT9000-1’,’2015-07-07 07:03:00′,9);`<br/>
 
 `INSERT INTO iot_people_counter(node,event_time,peopleCount)`<br/>
-`VALUES (’OT-9000-1’,’2015-07-07 07:04:00′,5);`<br/>
+`VALUES (’OT9000-1’,’2015-07-07 07:04:00′,5);`<br/>
 
 A simple query looking on all data from one node:<br/>
 `SELECT event_time,peopleCount`<br/>
 `FROM iot_people_counter`<br/>
-`WHERE node=’OT-9000-1’;`<br/>
+`WHERE node=’OT9000-1’;`<br/>
 
 A range query looking between two dates:<br/>
 `SELECT peopleCount`<br/>
 `FROM iot_people_counter`<br/>
-`WHERE node=’OT-9000-1’`<br/>
-`AND event_time > ’2013-04-03 07:01:00′`<br/>
-`AND event_time < ’2013-04-03 07:04:00′;`<br/>
+`WHERE node=’OT9000-1’`<br/>
+`AND event_time > ’2015-07-07 07:01:00′`<br/>
+`AND event_time < ’2015-07-07 07:04:00′;`<br/>
 
 
